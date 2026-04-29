@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management DApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <h1 class="navbar-logo">📚 Student Record DApp</h1>
+            <button id="connectWalletBtn" class="btn btn-primary">Connect Wallet</button>
+            <div id="walletInfo" class="wallet-info hidden">
+                <span id="walletAddress" class="wallet-address"></span>
+                <button id="disconnectBtn" class="btn btn-secondary">Disconnect</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Header Section -->
+        <section class="header-section">
+            <h2>Blockchain Student Record Management System</h2>
+            <p class="subtitle">Manage student records securely on the Ethereum Sepolia Testnet</p>
+        </section>
+
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="add-student">Add Student</button>
+            <button class="tab-btn" data-tab="get-student">Get Student</button>
+            <button class="tab-btn" data-tab="update-student">Update Student</button>
+            <button class="tab-btn" data-tab="delete-student">Delete Student</button>
+            <button class="tab-btn" data-tab="view-all">View All Students</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            
+            <!-- Add Student Tab -->
+            <div id="add-student" class="tab-pane active">
+                <div class="form-container">
+                    <h3>Add New Student Record</h3>
+                    <form id="addStudentForm" class="form">
+                        <div class="form-group">
+                            <label for="addStudentId">Student ID *</label>
+                            <input type="number" id="addStudentId" placeholder="Enter unique student ID" required>
+                            <small>Must be a unique positive number</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addName">Student Name *</label>
+                            <input type="text" id="addName" placeholder="Enter full name" required>
+                            <small>Full name of the student</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addRollNumber">Roll Number *</label>
+                            <input type="number" id="addRollNumber" placeholder="Enter roll number" required>
+                            <small>Academic roll number</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addMarks">Marks (0-100) *</label>
+                            <input type="number" id="addMarks" min="0" max="100" placeholder="Enter marks" required>
+                            <small>Total marks obtained (0-100)</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Add Student</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Get Student Tab -->
+            <div id="get-student" class="tab-pane">
+                <div class="form-container">
+                    <h3>Retrieve Student Record</h3>
+                    <div class="form-group">
+                        <label for="getStudentId">Student ID *</label>
+                        <input type="number" id="getStudentId" placeholder="Enter student ID to search">
+                        <button type="button" class="btn btn-primary" onclick="getStudent()">Search</button>
+                    </div>
+
+                    <div id="studentResultContainer" class="result-container hidden">
+                        <h4>Student Details:</h4>
+                        <div class="student-details">
+                            <p><strong>ID:</strong> <span id="resultStudentId"></span></p>
+                            <p><strong>Name:</strong> <span id="resultName"></span></p>
+                            <p><strong>Roll Number:</strong> <span id="resultRollNumber"></span></p>
+                            <p><strong>Marks:</strong> <span id="resultMarks"></span>/100</p>
+                            <p><strong>Last Updated:</strong> <span id="resultTimestamp"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Student Tab -->
+            <div id="update-student" class="tab-pane">
+                <div class="form-container">
+                    <h3>Update Student Record</h3>
+                    <form id="updateStudentForm" class="form">
+                        <div class="form-group">
+                            <label for="updateStudentId">Student ID *</label>
+                            <input type="number" id="updateStudentId" placeholder="Enter student ID" required>
+                            <small>ID of student to update</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="updateName">Student Name *</label>
+                            <input type="text" id="updateName" placeholder="Enter updated name" required>
+                            <small>Updated name</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="updateRollNumber">Roll Number *</label>
+                            <input type="number" id="updateRollNumber" placeholder="Enter updated roll number" required>
+                            <small>Updated roll number</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="updateMarks">Marks (0-100) *</label>
+                            <input type="number" id="updateMarks" min="0" max="100" placeholder="Enter updated marks" required>
+                            <small>Updated marks (0-100)</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Update Student</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Student Tab -->
+            <div id="delete-student" class="tab-pane">
+                <div class="form-container">
+                    <h3>Delete Student Record</h3>
+                    <div class="form-group">
+                        <label for="deleteStudentId">Student ID *</label>
+                        <input type="number" id="deleteStudentId" placeholder="Enter student ID to delete">
+                        <button type="button" class="btn btn-danger" onclick="deleteStudent()">Delete Record</button>
+                        <small style="color: #e74c3c;">⚠️ This action cannot be undone!</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Students Tab -->
+            <div id="view-all" class="tab-pane">
+                <div class="form-container">
+                    <h3>All Student Records</h3>
+                    <button type="button" class="btn btn-primary" onclick="viewAllStudents()">Load All Students</button>
+                    
+                    <div id="totalStudentsContainer" class="info-box hidden">
+                        <p><strong>Total Students:</strong> <span id="totalStudentsCount">0</span></p>
+                    </div>
+
+                    <div id="allStudentsTable" class="table-container hidden">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Marks</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <h4>Contract Address</h4>
+                <p id="contractAddress" class="contract-address">Not deployed yet</p>
+            </div>
+            <div class="stat-card">
+                <h4>Network</h4>
+                <p id="networkName">Sepolia Testnet</p>
+            </div>
+            <div class="stat-card">
+                <h4>Connected Account</h4>
+                <p id="connectedAccount">Not connected</p>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h3>📖 How to Use</h3>
+            <ol>
+                <li>Click <strong>"Connect Wallet"</strong> button to connect your MetaMask wallet</li>
+                <li>Make sure you're on the <strong>Sepolia Testnet</strong></li>
+                <li>Use the tabs to <strong>Add, Get, Update,</strong> or <strong>Delete</strong> student records</li>
+                <li>All transactions are recorded on the blockchain</li>
+                <li>Only the contract owner can add/update/delete records</li>
+            </ol>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer-section">
+            <h4>⚠️ Disclaimer</h4>
+            <p>This is a learning project designed for educational purposes. Make sure you:</p>
+            <ul>
+                <li>Are using a test network (Sepolia) only</li>
+                <li>Never share your private keys</li>
+                <li>Have test ETH from a faucet before making transactions</li>
+                <li>Understand that all transactions are permanent on the blockchain</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Student Record DApp | Powered by Ethereum & MetaMask</p>
+    </footer>
+
+    <!-- Include ethers.js from CDN -->
+    <script src="https://cdn.ethers.org/v6/ethers.min.js"></script>
+    <!-- Include app logic -->
+    <script src="app.js"></script>
+</body>
+</html>

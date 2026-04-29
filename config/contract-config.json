@@ -1,0 +1,86 @@
+{
+  "projectName": "Student Record Management DApp",
+  "version": "1.0.0",
+  "description": "A blockchain-based student record management system using Solidity and Ethereum",
+  "author": "Your Name",
+  "email": "your.email@example.com",
+  "deployment": {
+    "network": "Sepolia Testnet",
+    "chainId": 11155111,
+    "rpc": "https://sepolia.infura.io/v3/YOUR_INFURA_KEY",
+    "contractAddress": "0x...",
+    "deploymentDate": "YYYY-MM-DD",
+    "deployer": "0x..."
+  },
+  "contract": {
+    "name": "StudentRecord",
+    "solidity": "^0.8.0",
+    "filename": "StudentRecord.sol",
+    "gasEstimate": {
+      "addStudent": 80000,
+      "updateStudent": 50000,
+      "deleteStudent": 40000
+    }
+  },
+  "frontend": {
+    "framework": "Vanilla JavaScript",
+    "libraries": [
+      "ethers.js@6",
+      "MetaMask"
+    ],
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js"
+    ]
+  },
+  "features": [
+    "Add Student Records",
+    "Get Student Records",
+    "Update Student Records",
+    "Delete Student Records",
+    "View All Records",
+    "MetaMask Integration",
+    "Event Logging",
+    "Access Control"
+  ],
+  "documentation": {
+    "deploymentGuide": "docs/DEPLOYMENT_GUIDE.md",
+    "projectReport": "docs/PROJECT_REPORT.md",
+    "vivaQuestions": "docs/VIVA_QUESTIONS.md",
+    "readme": "docs/README.md"
+  },
+  "testnetFaucets": [
+    {
+      "name": "Alchemy",
+      "url": "https://www.alchemy.com/faucets/ethereum-sepolia"
+    },
+    {
+      "name": "Sepoliafaucet.com",
+      "url": "https://sepoliafaucet.com/"
+    }
+  ],
+  "tools": {
+    "ide": "Remix IDE (https://remix.ethereum.org/)",
+    "wallet": "MetaMask",
+    "explorer": "Etherscan Sepolia (https://sepolia.etherscan.io/)"
+  },
+  "security": {
+    "level": "Educational (Testnet)",
+    "audited": false,
+    "warnings": [
+      "Use testnet only",
+      "No real funds",
+      "For learning purposes",
+      "Not production ready"
+    ]
+  },
+  "technologies": {
+    "blockchain": "Ethereum",
+    "smartContract": "Solidity 0.8.0+",
+    "frontend": "HTML5/CSS3/JavaScript",
+    "web3": "ethers.js v6",
+    "wallet": "MetaMask",
+    "testnet": "Sepolia"
+  }
+}
